@@ -13,7 +13,7 @@ import java.time.Instant;
 @Setter
 
 @Document(indexName = "courses")
-public class CourseDocument {
+public class Course {
 
     @Id
     private String id;

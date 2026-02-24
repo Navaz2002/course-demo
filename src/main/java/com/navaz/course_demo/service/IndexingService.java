@@ -2,7 +2,7 @@ package com.navaz.course_demo.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.navaz.course_demo.document.CourseDocument;
+import com.navaz.course_demo.document.Course;
 import com.navaz.course_demo.repository.CourseRepository;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -34,7 +34,7 @@ public class IndexingService implements CommandLineRunner {
         System.out.println("!!!!! INDEXING STARTING NOW !!!!!");
         try {
             InputStream inputStream = new ClassPathResource("sample-courses.json").getInputStream();
-            List<CourseDocument> courses = objectMapper.readValue(inputStream, new TypeReference<>() {
+            List<Course> courses = objectMapper.readValue(inputStream, new TypeReference<>() {
             });
 
             courseRepository.saveAll(courses);
